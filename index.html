@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELECQUOTE PRO 2026 | Maisetechsol Ltd</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #0f172a;
+            --border: #334155;
+            --accent: #38bdf8;
+            --accent-glow: #0ea5e9;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --gold: #fbbf24;
+            --success: #4ade80;
+            --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-primary);
+            font-family: var(--font-sans);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            background-image: radial-gradient(circle at 25% 25%, rgba(56, 189, 248, 0.03) 0%, transparent 50%);
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 28px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 22px;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+        }
+        .title h1 {
+            font-family: var(--font-mono);
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+        .title .company {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+        .contact-badge {
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 24px;
+            padding: 8px 20px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--gold);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .card-header h2 {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .card-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(56, 189, 248, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .client-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            font-family: var(--font-mono);
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: #fff;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+        }
+
+        .floor-plan-card canvas {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            background: #0b1120;
+            border: 1px solid var(--border);
+        }
+        .btn-pdf {
+            margin-top: 12px;
+            background: rgba(251, 191, 36, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-pdf:hover { background: rgba(251, 191, 36, 0.25); }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            min-width: 1100px;
+        }
+        th {
+            background: #0f172a;
+            color: var(--accent);
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        tr:nth-child(even) td { background: rgba(15, 23, 42, 0.4); }
+        .category-row td {
+            background: rgba(56, 189, 248, 0.06);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.7rem;
+        }
+        .qty-input {
+            width: 60px;
+            padding: 6px 8px;
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: #fff;
+            font-family: var(--font-mono);
+            text-align: center;
+        }
+        .qty-input:focus { border-color: var(--accent); outline: none; }
+        .line-total { font-weight: 600; color: var(--gold); }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-top: 24px;
+        }
+        .sum-box {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+        .sum-label { font-size: 0.65rem; letter-spacing: 2px; color: var(--text-secondary); margin-bottom: 6px; }
+        .sum-value { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; }
+        .grand-box { border-color: var(--gold); box-shadow: 0 0 20px rgba(251, 191, 36, 0.1); }
+        .grand-box .sum-value { color: var(--gold); font-size: 1.7rem; }
+
+        .action-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-primary:hover { box-shadow: 0 0 20px rgba(56, 189, 248, 0.4); transform: translateY(-1px); }
+        .btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+        .btn-outline:hover { background: rgba(56, 189, 248, 0.08); }
+        .btn-danger { background: transparent; border: 1px solid #ef4444; color: #ef4444; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1e293b;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.3s;
+            z-index: 999;
+            pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        @media print {
+            body { background: #fff; color: #000; }
+            .app-header, .config-card, .action-bar, .toast, .floor-plan-card, .btn-pdf, .no-print { display: none !important; }
+            .card { box-shadow: none; border: 1px solid #ccc; background: #fff; break-inside: avoid; }
+            table th { background: #e5e7eb; color: #000; }
+            .qty-input { border: none; background: transparent; color: #000; }
+            .client-card { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">EQ</div>
+                <div class="title">
+                    <h1>ELECQUOTE PRO 2026</h1>
+                    <div class="company">Maisetechsol Ltd | Eng. Brian Maisiba Ontieri | +254 712 836 067</div>
+                </div>
+            </div>
+            <div class="contact-badge">📐 2026 Edition</div>
+        </header>
+
+        <!-- Client Details -->
+        <div class="card client-card" id="clientCard">
+            <div class="card-header"><div class="card-icon">👤</div><h2>Client & Project Details</h2></div>
+            <div class="client-grid">
+                <div class="form-group"><label>Client Name</label><input type="text" id="clientName" placeholder="Enter client name"></div>
+                <div class="form-group"><label>Project Address</label><input type="text" id="projectAddress" placeholder="Project location"></div>
+                <div class="form-group"><label>Contact Number</label><input type="text" id="clientContact" placeholder="Phone number"></div>
+                <div class="form-group"><label>Quotation Date</label><input type="date" id="quoteDate"></div>
+                <div class="form-group"><label>Reference No.</label><input type="text" id="referenceNo" readonly></div>
+                <div class="form-group"><label>Prepared By</label><input type="text" value="Eng. Brian Maisiba Ontieri" readonly></div>
+            </div>
+        </div>
+
+        <!-- Configuration -->
+        <div class="card config-card no-print">
+            <div class="card-header"><div class="card-icon">⚙️</div><h2>Project Configuration</h2></div>
+            <div class="client-grid">
+                <div class="form-group"><label>House Type</label><select id="houseType" onchange="window.autoConfigure()">
+                    <option value="bedsitter">Bedsitter / Studio</option>
+                    <option value="1bed">1 Bedroom</option>
+                    <option value="2bed">2 Bedroom</option>
+                    <option value="3bed">3 Bedroom</option>
+                    <option value="4bed" selected>4 Bedroom (Standard)</option>
+                    <option value="5bed">5 Bedroom</option>
+                    <option value="6bed">6 Bedroom</option>
+                    <option value="custom">Custom / Manual</option>
+                </select></div>
+                <div class="form-group"><label>Labour (%)</label><select id="labourRate" onchange="window.recalculateAll()">
+                    <option value="25">25%</option><option value="30">30%</option><option value="34" selected>34% (Sample)</option>
+                    <option value="35">35%</option><option value="40">40%</option>
+                </select></div>
+                <div class="form-group"><label>Contingency (%)</label><select id="contingencyRate" onchange="window.recalculateAll()">
+                    <option value="0" selected>0%</option><option value="5">5%</option><option value="10">10%</option>
+                </select></div>
+                <button class="btn btn-primary" onclick="window.autoConfigure()" style="height:fit-content;align-self:flex-end;">↻ Recalculate</button>
+            </div>
+        </div>
+
+        <!-- Floor Plan -->
+        <div class="card floor-plan-card no-print">
+            <div class="card-header"><div class="card-icon">🏠</div><h2>Proposed Floor Plan</h2></div>
+            <canvas id="floorPlanCanvas" width="800" height="400" style="width:100%; height:auto;"></canvas>
+            <button class="btn-pdf" onclick="window.downloadFloorPlanPDF()">📥 Download Floor Plan (PDF)</button>
+        </div>
+
+        <!-- Quotation Table -->
+        <div class="card">
+            <div class="card-header"><div class="card-icon">📋</div><h2>Materials Quotation</h2></div>
+            <div class="table-wrapper">
+                <table id="quoteTable">
+                    <thead><tr><th>#</th><th>Item</th><th>Specification</th><th>Qty</th><th>Unit</th><th>Unit Price (KES)</th><th>Total</th></tr></thead>
+                    <tbody id="quoteTableBody"></tbody>
+                </table>
+            </div>
+            <div class="summary-grid">
+                <div class="sum-box"><div class="sum-label">Materials</div><div class="sum-value" id="sumMaterials">0</div></div>
+                <div class="sum-box"><div class="sum-label">Labour (34%)</div><div class="sum-value" id="sumLabour">0</div></div>
+                <div class="sum-box"><div class="sum-label">Contingency</div><div class="sum-value" id="sumContingency">0</div></div>
+                <div class="sum-box grand-box"><div class="sum-label">⭐ Grand Total</div><div class="sum-value" id="sumGrand">0</div></div>
+            </div>
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" onclick="window.downloadWordDoc()">📥 Download Word Document</button>
+                <button class="btn btn-primary" onclick="window.downloadQuotationPDF()" style="background:#fbbf24;color:#000;">📄 Download Quotation PDF</button>
+                <button class="btn btn-outline" onclick="window.print()">🖨️ Print</button>
+                <button class="btn btn-danger" onclick="window.resetToDefault()">↺ Reset</button>
+            </div>
+        </div>
+        <footer style="text-align:center; color:var(--text-secondary); font-size:0.7rem; padding:10px;">
+            ELECQUOTE PRO 2026 · Maisetechsol Ltd · Professional Electrical Quotations
+        </footer>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function() {
+            // Unit prices (2026) — 1.5mm now EAC @3000
+            const unitPrices = {
+                wire15: 3000,  // Updated to EAC @3000 per roll
+                wire25: 4500,
+                wire40: 120,
+                wire60: 160,
+                earthRod: 500,
+                meterBox: 2000,
+                insulationTape: 50,
+                doubleSocket: 450,
+                singleSocket: 250,
+                cookerSocket: 800,
+                switch3gang: 300,
+                switch2gang: 200,
+                mcb: 262.5,
+                screws2BA: 300,
+                gypsumScrews: 300,
+                ceilingRose: 200,
+                aerialTV: 400,
+                showerSwitch: 700,
+                adapterBox: 500,
+                conduit20mm: 100,
+                conduit25mm: 150,
+                coupler20mm: 10,
+                switchBoxDouble: 50,
+                switchBoxSingle: 30,
+                tangit: 500,
+                junctionBox4way: 40,
+                junctionBox1way: 30,
+                junctionBox3way: 30
+            };
+            const defaultQty = {
+                wire15Rolls: 6,
+                wire25Rolls: 3,
+                wire40Meters: 66,
+                wire60Meters: 60,
+                earthRod: 1,
+                meterBox: 1,
+                insulationTape: 4,
+                doubleSocket: 10,
+                singleSocket: 6,
+                cookerSocket: 1,
+                aerialTV: 1,
+                switch3gang: 4,
+                switch2gang: 8,
+                showerSwitch: 2,
+                mcbTotal: 4,
+                screws2BA: 2,
+                gypsumScrews: 1,
+                ceilingRose: 12,
+                adapterBox: 1,
+                conduit20mm: 60,
+                conduit25mm: 2,
+                coupler20mm: 80,
+                switchBoxDouble: 15,
+                switchBoxSingle: 40,
+                tangit: 1,
+                junctionBox4way: 40,
+                junctionBox1way: 60,
+                junctionBox3way: 10
+            };
+            const scaleMultipliers = {
+                bedsitter: 0.25, '1bed': 0.4, '2bed': 0.55, '3bed': 0.75,
+                '4bed': 1.0, '5bed': 1.25, '6bed': 1.5, custom: 1.0
+            };
+            const fixedItems = ['earthRod', 'meterBox', 'cookerSocket', 'aerialTV', 'tangit'];
+            let currentQuantities = { ...defaultQty };
+            let currentHouseType = '4bed';
+
+            // Set initial date and reference
+            document.getElementById('quoteDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('referenceNo').value = 'EQ-' + new Date().getFullYear() + '-' + Math.random().toString(36).substr(2, 5).toUpperCase();
+
+            function getHouseLabel(t) {
+                const m = { bedsitter: 'Bedsitter', '1bed': '1 Bed', '2bed': '2 Bed', '3bed': '3 Bed', '4bed': '4 Bed', '5bed': '5 Bed', '6bed': '6 Bed', custom: 'Custom' };
+                return m[t] || t;
+            }
+
+            function autoConfigure() {
+                currentHouseType = document.getElementById('houseType').value;
+                const mult = scaleMultipliers[currentHouseType] || 1;
+                if (currentHouseType === 'custom') { updateTable(); recalculateAll(); drawFloorPlan(); showToast('Custom mode'); return; }
+                const scaled = {};
+                for (let [k, v] of Object.entries(defaultQty)) {
+                    if (fixedItems.includes(k)) scaled[k] = v;
+                    else if (['showerSwitch', 'adapterBox'].includes(k)) scaled[k] = Math.max(1, Math.round(v * (1 + (mult - 1) * 0.7)));
+                    else {
+                        let val = Math.round(v * mult);
+                        if (k === 'wire15Rolls') val = Math.max(2, Math.round(val / 3) * 3);
+                        if (k === 'wire40Meters' || k === 'wire60Meters') val = Math.max(12, Math.round(val / 3) * 3);
+                        if (k === 'junctionBox1way') val = Math.max(6, Math.round(val / 6) * 6);
+                        scaled[k] = Math.max(1, val);
+                    }
+                }
+                currentQuantities = scaled;
+                updateTable();
+                recalculateAll();
+                drawFloorPlan();
+                showToast(`Updated for ${getHouseLabel(currentHouseType)}`);
+            }
+            window.autoConfigure = autoConfigure;
+
+            function updateTable() {
+                const q = currentQuantities;
+                const items = [
+                    { cat: '🔌 CABLES & WIRES' },
+                    { item: '1.5mm² Wire Rolls (EAC)', spec: '2R,2G,2B', key: 'wire15Rolls', unit: 'rolls', price: unitPrices.wire15 },
+                    { item: '2.5mm² Wire Rolls (EAC)', spec: 'R,B,G', key: 'wire25Rolls', unit: 'rolls', price: unitPrices.wire25 },
+                    { item: '4.0mm² Wire', spec: '22m each R,G,B', key: 'wire40Meters', unit: 'meters', price: unitPrices.wire40 },
+                    { item: '6.0mm² Wire', spec: '20m each R,G,B', key: 'wire60Meters', unit: 'meters', price: unitPrices.wire60 },
+                    { item: 'Insulation Tape', spec: 'PVC', key: 'insulationTape', unit: 'pcs', price: unitPrices.insulationTape },
+                    { cat: '⚡ MAIN SUPPLY & EARTHING' },
+                    { item: 'Earth Rod', spec: 'Copper 1.2m', key: 'earthRod', unit: 'pcs', price: unitPrices.earthRod },
+                    { item: 'Meter Box Lockable', spec: 'Weatherproof', key: 'meterBox', unit: 'pcs', price: unitPrices.meterBox },
+                    { item: 'MCBs', spec: '6/10,18/20,32x2', key: 'mcbTotal', unit: 'pcs', price: unitPrices.mcb },
+                    { cat: '🔌 SOCKETS & SWITCHES' },
+                    { item: 'Double Sockets (Powermax)', spec: '13A', key: 'doubleSocket', unit: 'pcs', price: unitPrices.doubleSocket },
+                    { item: 'Single Sockets', spec: '13A', key: 'singleSocket', unit: 'pcs', price: unitPrices.singleSocket },
+                    { item: 'Cooker Socket', spec: '45A', key: 'cookerSocket', unit: 'pcs', price: unitPrices.cookerSocket },
+                    { item: 'Aerial TV Socket', spec: 'Coaxial', key: 'aerialTV', unit: 'pcs', price: unitPrices.aerialTV },
+                    { item: '3-Gang Switches', spec: '3-way', key: 'switch3gang', unit: 'pcs', price: unitPrices.switch3gang },
+                    { item: '2-Gang Switches', spec: '2-way', key: 'switch2gang', unit: 'pcs', price: unitPrices.switch2gang },
+                    { item: 'Shower Switch 45A', spec: 'Isolator', key: 'showerSwitch', unit: 'pcs', price: unitPrices.showerSwitch },
+                    { cat: '🔧 CONDUITS & TRUNKING' },
+                    { item: '20mm Conduits', spec: 'PVC', key: 'conduit20mm', unit: 'pcs', price: unitPrices.conduit20mm },
+                    { item: '25mm Conduits', spec: 'PVC', key: 'conduit25mm', unit: 'pcs', price: unitPrices.conduit25mm },
+                    { item: '20mm Couplers', spec: 'PVC', key: 'coupler20mm', unit: 'pcs', price: unitPrices.coupler20mm },
+                    { item: 'Switch Boxes Double', spec: 'Metal', key: 'switchBoxDouble', unit: 'pcs', price: unitPrices.switchBoxDouble },
+                    { item: 'Switch Boxes Single', spec: 'Metal', key: 'switchBoxSingle', unit: 'pcs', price: unitPrices.switchBoxSingle },
+                    { cat: '🧰 ACCESSORIES & FIXINGS' },
+                    { item: 'Ceiling Roses', spec: 'Complete', key: 'ceilingRose', unit: 'pcs', price: unitPrices.ceilingRose },
+                    { item: 'Adapter Box', spec: 'Weatherproof', key: 'adapterBox', unit: 'pcs', price: unitPrices.adapterBox },
+                    { item: 'Tangit 500ml', spec: 'Solvent', key: 'tangit', unit: 'pcs', price: unitPrices.tangit },
+                    { item: 'Junction Box 4-Way', spec: '40pcs', key: 'junctionBox4way', unit: 'pcs', price: unitPrices.junctionBox4way },
+                    { item: 'Junction Box 1-Way', spec: '60pcs', key: 'junctionBox1way', unit: 'pcs', price: unitPrices.junctionBox1way },
+                    { item: 'Junction Box 3-Way', spec: '10pcs', key: 'junctionBox3way', unit: 'pcs', price: unitPrices.junctionBox3way },
+                    { item: '2BA Screws', spec: 'packet', key: 'screws2BA', unit: 'pack', price: unitPrices.screws2BA },
+                    { item: 'Gypsum Screws', spec: 'packet', key: 'gypsumScrews', unit: 'pack', price: unitPrices.gypsumScrews }
+                ];
+                let html = '', idx = 0;
+                items.forEach(row => {
+                    if (row.cat) html += `<tr class="category-row"><td colspan="7">📐 ${row.cat}</td></tr>`;
+                    else {
+                        idx++;
+                        const total = (q[row.key] || 0) * row.price;
+                        html += `<tr data-key="${row.key}" data-price="${row.price}">
+                            <td>${idx}</td><td>${row.item}</td><td style="color:#94a3b8;">${row.spec}</td>
+                            <td><input class="qty-input" value="${q[row.key]}" data-key="${row.key}" onchange="window.onQtyChange(this)"></td>
+                            <td>${row.unit}</td><td>${row.price.toFixed(2)}</td><td class="line-total">${total.toLocaleString()}</td></tr>`;
+                    }
+                });
+                document.getElementById('quoteTableBody').innerHTML = html;
+            }
+
+            window.onQtyChange = function(el) {
+                const key = el.dataset.key;
+                const val = parseInt(el.value) || 0;
+                currentQuantities[key] = val;
+                const price = parseFloat(el.closest('tr').dataset.price);
+                el.closest('tr').querySelector('.line-total').textContent = (val * price).toLocaleString();
+                if (currentHouseType !== 'custom') {
+                    currentHouseType = 'custom';
+                    document.getElementById('houseType').value = 'custom';
+                }
+                recalculateAll();
+            };
+
+            function recalculateAll() {
+                let mat = 0;
+                document.querySelectorAll('#quoteTableBody tr:not(.category-row)').forEach(tr => {
+                    const inp = tr.querySelector('.qty-input');
+                    if (!inp) return;
+                    const qty = parseInt(inp.value) || 0;
+                    const price = parseFloat(tr.dataset.price);
+                    const total = qty * price;
+                    tr.querySelector('.line-total').textContent = total.toLocaleString();
+                    mat += total;
+                });
+                const labourPct = parseInt(document.getElementById('labourRate').value) || 34;
+                const labour = Math.round(mat * labourPct / 100);
+                const contPct = parseInt(document.getElementById('contingencyRate').value) || 0;
+                const cont = Math.round((mat + labour) * contPct / 100);
+                const grand = mat + labour + cont;
+                document.getElementById('sumMaterials').textContent = mat.toLocaleString();
+                document.getElementById('sumLabour').textContent = labour.toLocaleString();
+                document.getElementById('sumContingency').textContent = cont.toLocaleString();
+                document.getElementById('sumGrand').textContent = grand.toLocaleString();
+            }
+            window.recalculateAll = recalculateAll;
+
+            function drawFloorPlan() {
+                const canvas = document.getElementById('floorPlanCanvas');
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const cfg = {
+                    bedsitter: { beds: 0, master: false, living: true, kitchen: true, baths: 1 },
+                    '1bed': { beds: 1, master: false, living: true, kitchen: true, baths: 1 },
+                    '2bed': { beds: 2, master: true, living: true, kitchen: true, baths: 1 },
+                    '3bed': { beds: 3, master: true, living: true, kitchen: true, baths: 2 },
+                    '4bed': { beds: 4, master: true, living: true, kitchen: true, baths: 2 },
+                    '5bed': { beds: 5, master: true, living: true, kitchen: true, baths: 3 },
+                    '6bed': { beds: 6, master: true, living: true, kitchen: true, baths: 3 },
+                    custom: { beds: 4, master: true, living: true, kitchen: true, baths: 2 }
+                }[currentHouseType] || { beds: 4, master: true, living: true, kitchen: true, baths: 2 };
+                const w = canvas.width, h = canvas.height;
+                ctx.fillStyle = '#0b1120';
+                ctx.fillRect(0, 0, w, h);
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(20, 20, w - 40, h - 40);
+                ctx.font = 'bold 16px Inter';
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillText('PROPOSED FLOOR PLAN', 40, 50);
+                ctx.font = '12px Inter';
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(getHouseLabel(currentHouseType), 40, 70);
+                const rooms = [];
+                let x = 40, y = 90, roomW = (w - 80) / 3, roomH = (h - 140) / 2;
+                if (cfg.living) rooms.push({ label: 'LIVING', x, y, w: roomW, h: roomH, color: '#1e3a5f' });
+                x += roomW;
+                if (cfg.kitchen) rooms.push({ label: 'KITCHEN', x, y, w: roomW, h: roomH, color: '#2d4a22' });
+                x += roomW;
+                if (cfg.master) rooms.push({ label: 'MASTER', x, y, w: roomW, h: roomH, color: '#5c3d2e' });
+                x = 40; y += roomH;
+                let bedCount = cfg.beds - (cfg.master ? 1 : 0);
+                for (let i = 0; i < bedCount; i++) {
+                    rooms.push({ label: 'BED', x, y, w: roomW, h: roomH, color: '#1e3a5f' });
+                    x += roomW;
+                    if (x + roomW > w - 40) { x = 40; y += roomH; }
+                }
+                for (let i = 0; i < cfg.baths; i++) {
+                    rooms.push({ label: 'BATH', x, y, w: roomW * 0.6, h: roomH, color: '#1e4d5c' });
+                    x += roomW * 0.6 + 10;
+                }
+                rooms.forEach(r => {
+                    ctx.fillStyle = r.color;
+                    ctx.fillRect(r.x, r.y, r.w, r.h);
+                    ctx.strokeStyle = '#38bdf8';
+                    ctx.strokeRect(r.x, r.y, r.w, r.h);
+                    ctx.fillStyle = '#fff';
+                    ctx.font = '11px Inter';
+                    ctx.fillText(r.label, r.x + 8, r.y + 20);
+                });
+            }
+
+            window.downloadFloorPlanPDF = function() {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('landscape', 'mm', 'a4');
+                const canvas = document.getElementById('floorPlanCanvas');
+                const imgData = canvas.toDataURL('image/png');
+                doc.setFontSize(16);
+                doc.text('Proposed Electrical Floor Plan', 15, 15);
+                doc.setFontSize(10);
+                doc.text(`House Type: ${getHouseLabel(currentHouseType)} | Maisetechsol Ltd`, 15, 22);
+                doc.addImage(imgData, 'PNG', 10, 30, 280, 140);
+                doc.save(`FloorPlan_${getHouseLabel(currentHouseType).replace(/\s/g,'')}.pdf`);
+                showToast('📥 Floor plan PDF downloaded');
+            };
+
+            // Word download
+            window.downloadWordDoc = function() {
+                recalculateAll();
+                const client = document.getElementById('clientName').value || 'Client Name';
+                const address = document.getElementById('projectAddress').value || 'Project Address';
+                const contact = document.getElementById('clientContact').value || 'Contact';
+                const date = document.getElementById('quoteDate').value || new Date().toISOString().split('T')[0];
+                const ref = document.getElementById('referenceNo').value;
+                let rows = '';
+                document.querySelectorAll('#quoteTableBody tr').forEach(tr => {
+                    if (tr.classList.contains('category-row')) rows += `<tr style="background:#e8f0fe;"><td colspan="7">${tr.cells[0].textContent}</td></tr>`;
+                    else {
+                        const inp = tr.querySelector('.qty-input');
+                        if (!inp) return;
+                        const qty = inp.value;
+                        const price = tr.dataset.price;
+                        rows += `<tr><td>${tr.cells[0].textContent}</td><td>${tr.cells[1].textContent}</td><td>${tr.cells[2].textContent}</td><td>${qty}</td><td>${tr.cells[4].textContent}</td><td>${parseFloat(price).toFixed(2)}</td><td>${(qty*price).toLocaleString()}</td></tr>`;
+                    }
+                });
+                const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Arial;margin:2cm} .header{border-bottom:2px solid #000} table{width:100%;border-collapse:collapse} th{background:#1e3a5f;color:#fff;padding:8px} td{padding:6px;border:1px solid #ccc}</style></head><body>
+                <div class="header"><h1>ELECQUOTE PRO 2026</h1><p>Maisetechsol Ltd | Eng. Brian Maisiba Ontieri | +254 712 836 067</p></div>
+                <p><strong>Client:</strong> ${client} | <strong>Project:</strong> ${address} | <strong>Contact:</strong> ${contact}</p>
+                <p><strong>Date:</strong> ${date} | <strong>Ref:</strong> ${ref} | <strong>House Type:</strong> ${getHouseLabel(currentHouseType)}</p>
+                <table><thead><tr><th>#</th><th>Item</th><th>Spec</th><th>Qty</th><th>Unit</th><th>Unit Price</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>
+                <p style="text-align:right;font-weight:bold;">Materials: KES ${document.getElementById('sumMaterials').textContent} | Labour: KES ${document.getElementById('sumLabour').textContent} | Contingency: KES ${document.getElementById('sumContingency').textContent} <br> GRAND TOTAL: KES ${document.getElementById('sumGrand').textContent}</p>
+                <p style="font-size:10pt;">Prepared by Eng. Brian Maisiba Ontieri, Maisetechsol Ltd. Valid 30 days.</p></body></html>`;
+                const blob = new Blob(['\ufeff'+html], {type:'application/msword'});
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `ElecQuote_${ref}.doc`;
+                a.click();
+                showToast('📥 Word document downloaded');
+            };
+
+            // PDF download for full quotation
+            window.downloadQuotationPDF = function() {
+                recalculateAll();
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('p', 'mm', 'a4');
+                const client = document.getElementById('clientName').value || 'Client Name';
+                const address = document.getElementById('projectAddress').value || 'Project Address';
+                const contact = document.getElementById('clientContact').value || 'Contact';
+                const date = document.getElementById('quoteDate').value || new Date().toISOString().split('T')[0];
+                const ref = document.getElementById('referenceNo').value;
+                const house = getHouseLabel(currentHouseType);
+                const mats = document.getElementById('sumMaterials').textContent;
+                const labour = document.getElementById('sumLabour').textContent;
+                const cont = document.getElementById('sumContingency').textContent;
+                const grand = document.getElementById('sumGrand').textContent;
+
+                doc.setFontSize(16);
+                doc.text('ELECQUOTE PRO 2026', 14, 20);
+                doc.setFontSize(10);
+                doc.text('Maisetechsol Ltd | Eng. Brian Maisiba Ontieri | +254 712 836 067', 14, 26);
+                doc.text(`Client: ${client}    Project: ${address}    Contact: ${contact}`, 14, 34);
+                doc.text(`Date: ${date}    Ref: ${ref}    House Type: ${house}`, 14, 40);
+
+                // Table data
+                const head = [['#', 'Item', 'Spec', 'Qty', 'Unit', 'Unit Price', 'Total']];
+                const body = [];
+                document.querySelectorAll('#quoteTableBody tr').forEach(tr => {
+                    if (tr.classList.contains('category-row')) {
+                        body.push([{ content: tr.cells[0].textContent, colSpan: 7, styles: { fontStyle: 'bold', fillColor: '#e8f0fe' } }]);
+                    } else {
+                        const inp = tr.querySelector('.qty-input');
+                        if (!inp) return;
+                        const qty = inp.value;
+                        const price = tr.dataset.price;
+                        body.push([
+                            tr.cells[0].textContent,
+                            tr.cells[1].textContent,
+                            tr.cells[2].textContent,
+                            qty,
+                            tr.cells[4].textContent,
+                            parseFloat(price).toFixed(2),
+                            (qty * price).toLocaleString()
+                        ]);
+                    }
+                });
+
+                doc.autoTable({
+                    startY: 48,
+                    head: head,
+                    body: body,
+                    theme: 'grid',
+                    headStyles: { fillColor: '#1e3a5f', textColor: '#ffffff', fontSize: 8 },
+                    bodyStyles: { fontSize: 8 },
+                    columnStyles: {
+                        0: { cellWidth: 8 },
+                        3: { cellWidth: 12 },
+                        5: { cellWidth: 22, halign: 'right' },
+                        6: { cellWidth: 22, halign: 'right' }
+                    },
+                    didParseCell: function(data) {
+                        if (data.cell.raw && data.cell.raw.colSpan) {
+                            data.cell.colSpan = data.cell.raw.colSpan;
+                        }
+                    }
+                });
+
+                const finalY = doc.lastAutoTable.finalY + 10;
+                doc.setFontSize(11);
+                doc.text(`Materials Subtotal: KES ${mats}`, 14, finalY);
+                doc.text(`Labour: KES ${labour}`, 14, finalY + 6);
+                doc.text(`Contingency: KES ${cont}`, 14, finalY + 12);
+                doc.setFontSize(13);
+                doc.text(`GRAND TOTAL: KES ${grand}`, 14, finalY + 22);
+                doc.setFontSize(9);
+                doc.text('Prepared by Eng. Brian Maisiba Ontieri, Maisetechsol Ltd. Valid 30 days.', 14, finalY + 30);
+                doc.save(`Quotation_${ref}.pdf`);
+                showToast('📄 Quotation PDF downloaded');
+            };
+
+            window.resetToDefault = function() {
+                currentQuantities = { ...defaultQty };
+                currentHouseType = '4bed';
+                document.getElementById('houseType').value = '4bed';
+                document.getElementById('labourRate').value = '34';
+                document.getElementById('contingencyRate').value = '0';
+                updateTable();
+                recalculateAll();
+                drawFloorPlan();
+                showToast('Reset to 4-Bedroom defaults');
+            };
+
+            function showToast(m) {
+                const t = document.getElementById('toast');
+                t.textContent = m;
+                t.classList.add('show');
+                clearTimeout(t._t);
+                t._t = setTimeout(() => t.classList.remove('show'), 2500);
+            }
+
+            document.addEventListener('keydown', e => {
+                if (e.ctrlKey && e.key === 'd') { e.preventDefault(); window.downloadWordDoc(); }
+                if (e.ctrlKey && e.key === 'p') { e.preventDefault(); window.print(); }
+                if (e.ctrlKey && e.key === 'r') { e.preventDefault(); window.resetToDefault(); }
+            });
+
+            window.onload = () => {
+                updateTable();
+                recalculateAll();
+                drawFloorPlan();
+            };
+        })();
+    </script>
+</body>
+</html>
